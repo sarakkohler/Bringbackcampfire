@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: bringbackcampfire
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:application --bind 0.0.0.0:$PORT --workers 1 --threads 4
+    healthCheckPath: /health
+    disk:
+      name: crampfire-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/signups.sqlite3
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: DIGEST_TO
+        value: sarakkohler@gmail.com
+      - key: RESEND_API_KEY
+        sync: false
+      - key: DIGEST_FROM
+        sync: false
