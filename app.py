@@ -93,7 +93,7 @@ def application(env,start):
             with connect() as db:
                 db.execute('INSERT OR IGNORE INTO signups VALUES (?,?)',(email,datetime.now(timezone.utc).isoformat(timespec='seconds')))
         except sqlite3.Error: return result(start,'503 Service Unavailable','Unable to save your signup. Please try again later.')
-        return result(start,'200 OK','Thank you! Your email address has been received. Please also send the commitment email described above.')
+        return result(start,'200 OK',"Thank you! You’re signed up to receive updates about Bring Back Crampfire.")
     if path=='/admin' or path.startswith('/admin/'):
         if not authenticated(env): return respond(start,'401 Unauthorized','Organizer login required.','text/plain', [('WWW-Authenticate','Basic realm="Crampfire organizer", charset="UTF-8"')])
         if path=='/admin' and method=='GET': return admin_page(start)
